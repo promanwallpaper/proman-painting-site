@@ -499,7 +499,34 @@ CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
 #      Vickie Johnson  — praises "WallpaperGuys", a different company name. Unresolved.
 #      lizzie thomas   — the screenshot truncates her text mid-sentence.
 
+#    First twelve copied from the live Google and Thumbtack profiles, 29 Dec 2026.
+#    Verbatim, line breaks joined. The first three also show on the home page.
+
 REVIEWS = [
+    {"source": 'Google', "stars": 5, "who": 'Julie S.',
+     "text": 'Roman did amazing work wallpapering a powder room for us! We just love it. He was reliable, reasonably priced and respectful of our space. His attention to aligning the wallpaper perfectly stood the test of my detail oriented taste.'},
+    {"source": 'Thumbtack', "stars": 5, "who": 'Brittainy B.',
+     "text": 'Roman did an amazing job installing our wallpaper—everything lined up perfectly and looks so clean and professional. He was punctual, detail-oriented, and clearly takes pride in his work. The whole process was smooth from start to finish. Highly recommend if you’re looking for quality work done right!'},
+    {"source": 'Google', "stars": 5, "who": 'Sara S.',
+     "text": 'Roman is very skilled and communicative. I enjoyed working with him. The wallpaper he installed for us looks amazing and I would definitely recommend him! Very quick even with difficult rooms with lots of windows and other openings.'},
+    {"source": 'Thumbtack', "stars": 5, "who": 'Lori O.',
+     "text": 'I tried to hang ceiling wallpaper myself.. bad mistake. I reached out to thumbtack and Roman responded right away. He gave me a fair price and accommodate a two day turnaround! I could not be happier. The wallpaper was challenging to say the least- peel and stick on a damaged ceiling. Roman didn’t bat an eye.'},
+    {"source": 'Google', "stars": 5, "who": 'Penny M.',
+     "text": 'We have used ProMan several times for both painting and wallpaper hanging and we are always very pleased with his work. He recently papered our master bathroom and we could not be more pleased. It totally transformed the space as you can tell by the pictures. I do not hesitate to call him or refer him to my friends. If you use his company you won’t be disappointed.'},
+    {"source": 'Google', "stars": 5, "who": 'Alex G.',
+     "text": 'The absolute best work! Roman was quick to give me a quote and come out to my house for an install just two days later. He brought everything he needed and knocked it out within just a few hours. Precise work! He got behind my vanity, toilet and lights + he wrapped my outlet covers! Will absolutely be using for future projects. So so pleased!!!! You should absolutely use him!'},
+    {"source": 'Google', "stars": 5, "who": 'Carla D.',
+     "text": 'Roman did an amazing job. Not only did I get the measurements wrong, I also didn’t realize it was a mural and not normal wallpaper. We ended up putting this in our office and it is absolutely stunning. Roman was incredibly professional, neat and fast not to mention reasonably priced. We’re going to have him come back and do more rooms! He also does the following handiwork: trims, molding, tiling, window and door installations, light fixture installation and more. We would highly recommend him. Couldn’t be more pleased!'},
+    {"source": 'Thumbtack', "stars": 5, "who": 'Lexi D.',
+     "text": 'Roman was such a treat to work with. We had a mild complication with the intended design layout, but Roman was able to offer a few options and ways to problem solve, and together we decided on a layout that I felt confident about. He is very kind and really seems to care about his craft and his clients.'},
+    {"source": 'Thumbtack', "stars": 5, "who": 'Kathryn B.',
+     "text": 'Roman found a time slot for me on the very day that I submitted my request for hanging wallpaper. He was on-time, neat with his work, and did a superior job hanging my wallpaper.'},
+    {"source": 'Google', "stars": 5, "who": 'Brenda S.',
+     "text": 'Roman did a great job. He’s very meticulous. He takes great care to prep the walls properly and he even installed my light fixture for me at no extra charge.'},
+    {"source": 'Google', "stars": 5, "who": 'Kim H.',
+     "text": 'Roman did an excellent job on our wallpapering project for our pantry. 5 star service. Excellent communication and prompt service.'},
+    {"source": 'Thumbtack', "stars": 5, "who": 'Carey C.',
+     "text": 'Roman arrived ahead of schedule , estimated the appropriate time for the work and completed the work flawlessly! I could not have been more impressed and intend to reach out to him for future projects'},
     {"source": "Google", "stars": 5, "who": "Ben",
      "text": "I recently hired Roman to install wallpaper in my bathroom, laundry room, and "
              "bedroom and I couldn't be happier with the results. From the moment he arrived, "
@@ -691,6 +718,99 @@ PAIRS = [
 ]
 
 # ---------------------------------------------------------------------------
+# 7. IDEAS — short posts, grown out of Roman's Google Business Profile updates
+#    To add one: copy a block, change slug/title/desc/pair/body, run build.py.
+#    Newest first. Only describe what the photos show.
+# ---------------------------------------------------------------------------
+
+NOTES = [
+    {"slug": "wallpaper-ideas-2027", "date": "2026-12-29",
+     "title": "Wallpaper ideas for 2027, and the ones we have already hung",
+     "desc": "Bold pattern, papered ceilings and reworked florals: 2027 wallpaper trends, shown "
+             "on real rooms in Upstate South Carolina.",
+     "pair": "red-floral-bedroom", "alt": "bedroom wall in red floral wallpaper",
+     "body": """<p>New year, new walls. The design press has started publishing its 2027 lists, and a
+good part of what is on them is work we already do in Greenville and Spartanburg homes.</p>
+<h2>Florals with some nerve</h2>
+<p>Traditional botanicals are back with stronger color and larger scale. The bedroom above went
+from plain gray to a red floral behind the bed. One wall carries the room, and the rest stays quiet.</p>
+<h2>The ceiling counts as a wall</h2>
+<p>Designers call it the fifth wall. It suits closets, bathrooms and any room where you look up.
+We wrote about it separately in <a href="/ideas/ceiling-wallpaper/">wallpaper on the ceiling</a>.</p>
+<h2>Texture and murals</h2>
+<p>Grasscloth, woven surfaces and painterly murals are on the list too. Both ask more of the
+installer: grasscloth shows its seams by nature, and a mural has to be laid out panel by panel
+before the first strip goes up.</p>
+<h2>Where to start</h2>
+<p>Pick the room you walk past most and do one wall. If you still love it in a month, keep going.</p>
+<p class="src">Trend source: <a href="https://www.countryandtownhouse.com/interiors/wallpaper-trends-2027/" rel="noopener">Country &amp; Town House, wallpaper trends for 2027</a>.</p>"""},
+    {"slug": "ceiling-wallpaper", "date": "2026-12-29",
+     "title": "Wallpaper on the ceiling: where it works",
+     "desc": "Closets, bathrooms and small rooms where a papered ceiling makes sense, and what the "
+             "ceiling needs before paper goes up.",
+     "pair": "agate-ceiling", "alt": "bathroom ceiling in agate-pattern wallpaper",
+     "body": """<p>A ceiling is the one surface in a room with nothing hanging on it and no furniture in
+front of it. That makes it a good place for a pattern you love but would not put on four walls.</p>
+<h2>Rooms where it works</h2>
+<ul><li><strong>Bathrooms.</strong> Small area, big effect. The agate pattern above sits inside
+painted trim, like a picture in a frame.</li>
+<li><strong>Walk-in closets.</strong> We ran a watercolor mural from the back wall straight over the
+ceiling before the built-ins were finished.</li>
+<li><strong>Bedrooms.</strong> It is the surface you see last at night.</li></ul>
+<h2>What the ceiling needs first</h2>
+<p>Paper shows what is under it. Torn drywall, old patches and flaking paint are repaired, sanded
+and primed before anything is hung. On one recent ceiling the drywall face was torn in several
+places, and that repair came before the paper.</p>
+<p>See more in <a href="/gallery/">our work</a> under Ceilings.</p>"""},
+    {"slug": "powder-room-wallpaper", "date": "2026-12-29",
+     "title": "Why the powder room is the best place to be bold",
+     "desc": "Small powder rooms handle dark and busy wallpaper better than any other room. What to "
+             "know before you order.",
+     "pair": "moth-bathroom", "alt": "bathroom in dark moth-print wallpaper",
+     "body": """<p>People worry that a dark or busy paper will shrink a small bathroom. You are in there
+for a few minutes at a time, so it can afford to be the most dramatic room in the house.</p>
+<h2>Before and after</h2>
+<p>The room above had gray walls with patches still showing. The moth print now wraps the vanity
+wall and the wall behind the toilet.</p>
+<h2>Before you order</h2>
+<ul><li>Send us the product link first. We will tell you how many rolls your walls need, including
+the extra for the pattern repeat.</li>
+<li>If the room has a shower, tell us. The paper and the wall prep should suit the moisture.</li>
+<li>Do not worry about the tight spots behind the toilet and around the vanity. That is
+ordinary work for us.</li></ul>"""},
+    {"slug": "bicycle-wallpaper-bedroom", "date": "2026-12-29",
+     "title": "A bedroom wall for someone who loves cycling",
+     "desc": "A bicycle-print accent wall behind the bed: before and after photos, and how to choose "
+             "a pattern that means something.",
+     "pair": "bicycle-bedroom", "alt": "bedroom wall in bicycle-print wallpaper",
+     "body": """<p>Wallpaper is an easy way to put a hobby on the wall without hanging a single poster. This
+bedroom belongs to someone who truly loves cycling, and now the headboard wall says so.</p>
+<h2>The wall</h2>
+<p>One full wall, cut in around the mini-split and down to the baseboard. The print is small enough
+to read as a pattern from the door and as bicycles from the bed.</p>
+<h2>Choosing a theme print</h2>
+<p>Look at the scale before the subject. A large motif needs a wide wall to repeat properly, while a
+small one works almost anywhere. Order a sample, tape it up and leave it for a few days.</p>
+<p>Whatever you are into, there is probably a paper for it. Send us the link and a photo of the wall.</p>"""},
+    {"slug": "pantry-under-the-stairs", "date": "2026-12-29",
+     "title": "The space under the stairs, papered",
+     "desc": "A narrow space under a sloped ceiling, wrapped in navy fern wallpaper on three walls. "
+             "Before and after photos.",
+     "pair": "fern-under-stairs", "alt": "narrow space under stairs in navy fern wallpaper",
+     "body": """<p>Closets, pantries and the odd space under the stairs are usually left white because nobody
+sees them. You see them every day.</p>
+<h2>What makes it tricky</h2>
+<p>The ceiling slopes, so no two strips are the same length. The space is narrow, so the pattern on
+the left wall sits an arm's length from the right one and any slip shows. The answer is layout:
+where the pattern starts and which corner gives.</p>
+<h2>Good candidates at home</h2>
+<ul><li>A pantry, before the shelves go in</li><li>A linen or coat closet</li>
+<li>The back of a built-in or a wall niche</li><li>A laundry room</li></ul>
+<p>If shelving is being installed, call us first. Papering an empty space is quicker and cleaner than
+cutting around brackets.</p>"""},
+]
+
+# ---------------------------------------------------------------------------
 # HELPERS
 # ---------------------------------------------------------------------------
 
@@ -763,10 +883,12 @@ def nav_html(active):
         %s
         %s
         %s
+        %s
       </ul>
     </nav>""" % (
         link("/", "home", "Home"), svc, areas,
         link("/gallery/", "gallery", "Our Work"),
+        link("/ideas/", "ideas", "Ideas"),
         link("/reviews/", "reviews", "Reviews"),
         link("/about/", "about", "About"),
     )
@@ -928,7 +1050,7 @@ def layout(*, slug, title, desc, body, path, extra_schema="", hero=None):
       </div>
       <div>
         <h4>Services</h4>
-        <ul>%(svc_links)s</ul>
+        <ul>%(svc_links)s<li><a href="/for-designers/">For designers &amp; builders</a></li></ul>
       </div>
       <div>
         <h4>Areas served</h4>
@@ -1007,7 +1129,7 @@ def rating_items():
     return """<ul class="hero__rating">
       <li><span class="stars">★★★★★</span> %s Google <span>(%d reviews)</span></li>
       <li><span class="stars">★★★★★</span> %s Thumbtack <span>(%d reviews)</span></li>
-      <li>Locally owned <span>· Lyman, SC</span></li>
+      <li>Thumbtack Top Pro <span>· background checked</span></li>
     </ul>""" % (PROOF["google_rating"], PROOF["google_count"],
                 PROOF["thumbtack_rating"], PROOF["thumbtack_count"])
 
@@ -1252,6 +1374,37 @@ def page_home():
   </div>
 </section>
 
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:40px">
+      <p class="eyebrow">Reviews</p>
+      <h2>In their words</h2>
+    </div>
+    <div class="grid grid--3">%(quotes)s</div>
+    <div class="center" style="margin-top:32px"><a class="btn btn--outline" href="/reviews/">All reviews</a></div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:40px">
+      <p class="eyebrow">How it works</p>
+      <h2>From photo to finished wall</h2>
+    </div>
+    %(steps)s
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center" style="margin-bottom:40px">
+      <p class="eyebrow">Ideas</p>
+      <h2>Fresh from the job</h2>
+    </div>
+    <div class="notes">%(notes)s</div>
+  </div>
+</section>
+
 <section class="section section--paper" id="areas">
   <div class="wrap">
     <div class="center" style="margin-bottom:36px">
@@ -1278,6 +1431,8 @@ def page_home():
         "promises": promises, "areas": areas_list(dark=True), "faq": faq_block(FAQS),
         "total": PROOF["total_reviews"], "gr": PROOF["google_rating"],
         "tr": PROOF["thumbtack_rating"],
+        "quotes": "".join(review_card(r) for r in REVIEWS[:3]), "steps": steps_block(),
+        "notes": "".join(note_card(n) for n in NOTES[:3]),
         "paper": ba_block("red-floral-bedroom-before.jpg", "red-floral-bedroom-after.jpg",
                           "bedroom feature wall in red floral wallpaper"),
         "office": ba_block("office-before.jpg", "office-after.jpg", "commercial office"),
@@ -1513,12 +1668,125 @@ def page_gallery():
                   path="/gallery/", body=body, hero=head)
 
 
+STEPS = [
+    ("Send photos", "A few pictures of the room, rough measurements and a link to the paper or color."),
+    ("Get it in writing", "We look at the walls and give you a written price and a date. No charge for that."),
+    ("Prep and install", "Floors and furniture covered, walls repaired and primed, pattern laid out first."),
+    ("Walk through", "We clean up, check the seams and corners with you, and take the trash with us."),
+]
+
+
+def steps_block():
+    return '<ol class="steps">%s</ol>' % "".join(
+        "<li><h3>%s</h3><p>%s</p></li>" % (e(t), e(d)) for t, d in STEPS)
+
+
+def review_card(r):
+    return ('<div class="review"><div class="stars">%s</div><p>“%s”</p>'
+            '<div class="review__who">%s</div><div class="review__src">via %s</div></div>'
+            % ("★" * r.get("stars", 5), e(r["text"]), e(r["who"]), e(r["source"])))
+
+
+def nice_date(iso):
+    d = date.fromisoformat(iso)
+    return "%s %d, %d" % (d.strftime("%B"), d.day, d.year)
+
+
+def note_card(n):
+    return """<article class="note">
+      <a href="/ideas/%s/"><img src="/assets/img/%s-after.jpg" alt="After — %s" loading="lazy" width="800" height="600">
+      <p class="note__date">%s</p><h3>%s</h3></a>
+      <p>%s</p>
+    </article>""" % (n["slug"], n["pair"], e(n["alt"]), nice_date(n["date"]), e(n["title"]), e(n["desc"]))
+
+
+def page_ideas():
+    head = """<section class="pagehead">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> › Ideas</p>
+        <h1>Ideas from the job</h1>
+        <p>Short notes on rooms we have finished, patterns worth a look, and what to know before
+           you order.</p>
+      </div>
+    </section>"""
+    body = """<section class="section"><div class="wrap"><div class="notes">%s</div></div></section>
+""" % "".join(note_card(n) for n in NOTES)
+    return layout(slug="ideas", title="Wallpaper Ideas & Project Notes | %s" % BIZ["name"],
+                  desc="Wallpaper ideas, trends and before and after rooms from a wallpaper installer "
+                       "in Greenville and Spartanburg, SC.",
+                  path="/ideas/", body=body, hero=head)
+
+
+def page_note(n):
+    path = "/ideas/%s/" % n["slug"]
+    head = """<section class="pagehead">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> › <a href="/ideas/">Ideas</a></p>
+        <h1>%s</h1>
+        <p>%s · Roman, %s</p>
+      </div>
+    </section>""" % (e(n["title"]), nice_date(n["date"]), e(BIZ["short"]))
+    more = "".join(note_card(o) for o in [x for x in NOTES if x is not n][:3])
+    body = """<section class="section"><div class="wrap article">
+  %s
+  <div class="prose">%s</div>
+</div></section>
+<section class="section section--paper"><div class="wrap">
+  <h2>More ideas</h2><div class="notes">%s</div>
+</div></section>
+""" % (ba_block(n["pair"] + "-before.jpg", n["pair"] + "-after.jpg", n["alt"]), n["body"], more)
+    schema = ('{"@context":"https://schema.org","@type":"BlogPosting","headline":%s,"datePublished":%s,'
+              '"image":%s,"author":{"@type":"Person","name":%s},"mainEntityOfPage":%s}'
+              % (_jstr(n["title"]), _jstr(n["date"]),
+                 _jstr("%s/assets/img/%s-after.jpg" % (SITE_URL, n["pair"])),
+                 _jstr(BIZ["owner"]), _jstr(SITE_URL + path)))
+    return layout(slug="ideas", title="%s | %s" % (n["title"], BIZ["short"]), desc=n["desc"],
+                  path=path, body=body, hero=head, extra_schema=schema)
+
+
+def page_trade():
+    head = """<section class="pagehead">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> › For designers &amp; builders</p>
+        <h1>Wallpaper installation for designers &amp; builders</h1>
+        <p>You choose the paper. We check the quantities, prepare the walls and hang it the way it
+           was drawn, across Greenville, Spartanburg and the Upstate.</p>
+      </div>
+    </section>"""
+    body = """
+<section class="section"><div class="wrap"><div class="feature">
+  <div class="prose">
+    <h2>Send us the spec before your client orders</h2>
+    <p>A product link, wall dimensions and an elevation or a photo are enough. We come back with the
+       roll count, including waste for the repeat, and point out walls that need work first.</p>
+    <ul class="checks">
+      <li>Murals, designer papers, grasscloth, ceilings and feature panels</li>
+      <li>Removal, drywall repair, skimming and priming by the same hands</li>
+      <li>Painting and trim in the same visit when the schedule is tight</li>
+      <li>Offices, rentals and listings planned around your date</li>
+    </ul>
+    <div class="btn-row"><a class="btn btn--primary" href="%s">Text us the spec</a>
+      <a class="btn btn--outline" href="/gallery/">See our work</a></div>
+  </div>
+  <div class="feature__media">%s</div>
+</div></div></section>
+<section class="section section--paper"><div class="wrap">
+  <div class="center" style="margin-bottom:40px"><p class="eyebrow">How it works</p><h2>From photo to finished wall</h2></div>
+  %s
+</div></section>
+""" % (SMS_HREF, ba_block("office-before.jpg", "office-after.jpg", "Keller Williams office"), steps_block())
+    return layout(slug="trade", title="Wallpaper Installer for Designers & Builders, Greenville SC | %s" % BIZ["short"],
+                  desc="Wallpaper installation for interior designers, builders and property managers in "
+                       "Greenville and Spartanburg, SC. Quantity checks, wall prep and installation.",
+                  path="/for-designers/", body=body, hero=head)
+
+
 def page_reviews():
     # The link-out stays whether or not we are quoting. Quoted praise is only worth
     # anything if the reader can go and check it against the source.
     if REVIEWS:
-        blurb = ("These are quoted word for word. Every one of them is on our Google profile, "
-                 "where you can read it in full alongside the rest.")
+        blurb = ("These are quoted word for word. They come from our Google and "
+                 "Thumbtack profiles, where you can read them alongside the rest.")
     else:
         # No invented testimonials. Ratings are verified; the words are not ours to write.
         blurb = ("Every review lives on Google and Thumbtack, where you can read it in full "
@@ -1536,13 +1804,8 @@ def page_reviews():
     </div>""" % (blurb, BIZ["gbp_url"], BIZ["thumbtack_url"])
 
     if REVIEWS:
-        cards = "".join(
-            '<div class="review"><div class="stars">%s</div><p>“%s”</p>'
-            '<div class="review__who">%s</div>'
-            '<div class="review__src">via %s</div></div>'
-            % ("★" * r.get("stars", 5), e(r["text"]), e(r["who"]), e(r["source"]))
-            for r in REVIEWS)
-        quotes = ('<div class="grid grid--3">%s</div>'
+        cards = "".join(review_card(r) for r in REVIEWS)
+        quotes = ('<div class="quotes">%s</div>'
                   '<div style="margin-top:32px">%s</div>' % (cards, link_out))
     else:
         quotes = link_out
@@ -1816,7 +2079,9 @@ def page_404():
 # ---------------------------------------------------------------------------
 
 def all_paths():
-    paths = ["/", "/about/", "/contact/", "/gallery/", "/reviews/", "/privacy/"]
+    paths = ["/", "/about/", "/contact/", "/gallery/", "/ideas/", "/for-designers/", "/reviews/",
+             "/privacy/"]
+    paths += ["/ideas/%s/" % n["slug"] for n in NOTES]
     paths += ["/%s/" % s["slug"] for s in SERVICES]
     paths += ["/%s/" % c["slug"] for c in CITIES]
     return paths
@@ -1864,6 +2129,8 @@ def llms_txt():
 ## Key pages
 - [Home](%(site)s/)
 - [Gallery](%(site)s/gallery/)
+- [Ideas and project notes](%(site)s/ideas/)
+- [For designers and builders](%(site)s/for-designers/)
 - [Reviews](%(site)s/reviews/)
 - [About](%(site)s/about/)
 - [Contact and free estimate](%(site)s/contact/)
@@ -1887,6 +2154,10 @@ def main():
     write("about/index.html", page_about())
     write("contact/index.html", page_contact())
     write("gallery/index.html", page_gallery())
+    write("ideas/index.html", page_ideas())
+    for n in NOTES:
+        write("ideas/%s/index.html" % n["slug"], page_note(n))
+    write("for-designers/index.html", page_trade())
     write("reviews/index.html", page_reviews())
     write("privacy/index.html", page_privacy())
     write("404.html", page_404())
@@ -1920,7 +2191,7 @@ def main():
     shutil.copytree(os.path.join(ROOT, "photos"),
                     os.path.join(OUT, "assets", "img"))
 
-    pages = 7 + len(SERVICES) + len(CITIES)
+    pages = 9 + len(NOTES) + len(SERVICES) + len(CITIES)
     print("Built %d pages into %s" % (pages, OUT))
     if PREVIEW:
         where = "opened directly from disk" if BASE_PATH == "." else BASE_PATH + "/"
