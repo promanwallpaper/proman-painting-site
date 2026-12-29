@@ -56,10 +56,10 @@ BIZ = {
     # TODO: confirm the mailbox exists on the domain before launch.
     "email": "info@paintingwallpapers.com",
     "domain": "paintingwallpapers.com",          # confirmed by Roman, Aug 2026
-    "street": "412 Thiago Ct",                   # not published — see SHOW_STREET
-    "city": "Lyman",
+    "street": "",                                # kept out on purpose — see SHOW_STREET
+    "city": "Duncan",
     "state": "SC",
-    "zip": "29365",
+    "zip": "29334",
     "hours": "Open 24 hours",
     "gbp_url": "https://g.page/r/CXZT08lmppSBEBM",          # short link from the profile
     "gbp_review_url": "https://g.page/r/CXZT08lmppSBEBM/review",
@@ -70,7 +70,7 @@ BIZ = {
     "tiktok_url": "https://www.tiktok.com/@proman_paintingwallpaper",
 }
 
-# Lyman is a home base, not a storefront. Service-area businesses should not
+# Duncan is a home base, not a storefront. Service-area businesses should not
 # publish a residential street address — Google recommends hiding it, and it
 # keeps Roman's home off the open web. Flip to True only if a real office opens.
 SHOW_STREET = False
@@ -468,10 +468,10 @@ CITIES = [
      "blurb": "Convenient to both Greenville and Simpsonville. Interior repaints and accent "
               "walls make up most of our work here."},
     {"slug": "duncan-sc", "name": "Duncan", "county": "Spartanburg County", "tier": 3,
-     "blurb": "Minutes from our base in Lyman, which usually means we can get out for an "
-              "estimate quickly."},
+     "blurb": "Our home base. If you are in Duncan you are as local to us as it gets."},
     {"slug": "lyman-sc", "name": "Lyman", "county": "Spartanburg County", "tier": 3,
-     "blurb": "Our home town. If you are in Lyman you are as local to us as it gets."},
+     "blurb": "Minutes from our base in Duncan, which usually means we can get out for an "
+              "estimate quickly."},
     {"slug": "boiling-springs-sc", "name": "Boiling Springs", "county": "Spartanburg County", "tier": 3,
      "blurb": "A lot of newer family housing north of Spartanburg — kids' rooms and murals "
               "come up often."},
@@ -609,7 +609,7 @@ FAQS = [
     ("What areas do you cover?",
      "Greenville, Spartanburg and the surrounding Upstate — including Greer, Simpsonville, "
      "Five Forks, Taylors, Mauldin, Duncan, Lyman, Boiling Springs, Travelers Rest and Inman. "
-     "We are based in Lyman, between the two main markets."),
+     "We are based in Duncan, between the two main markets."),
     ("Do you work with designers, builders and property managers?",
      "Yes. Designers are a good part of our wallpaper work, and we handle commercial and "
      "rental turnarounds on a schedule. If you need work done between tenants or before a "
@@ -828,7 +828,7 @@ def claim_list():
         "No bubbles, no lifted seams, no visible joins",
         "Full cleanup when we are done",
         "We turn up when we said we would",
-        "Locally owned and operated, based in Lyman, SC",
+        "Locally owned and operated, based in Duncan, SC",
     ]
     if CLAIMS["insured"]:
         items.insert(3, "Fully insured")
@@ -1410,7 +1410,7 @@ def page_home():
     <div class="center" style="margin-bottom:36px">
       <p class="eyebrow">Service area</p>
       <h2>Serving Greenville, Spartanburg &amp; the Upstate</h2>
-      <p class="lead">Based in Lyman, between both markets — which usually means we can get out
+      <p class="lead">Based in Duncan, between both markets — which usually means we can get out
          to look at your walls quickly.</p>
     </div>
     %(areas)s
@@ -1548,7 +1548,7 @@ def page_city(c):
     <div class="feature">
       <div class="prose">
         <h2>Your local painting and wallpaper company in %(city)s</h2>
-        <p>%(name)s is based in Lyman, %(county_note)s We cover %(city)s and the surrounding
+        <p>%(name)s is based in Duncan, %(county_note)s We cover %(city)s and the surrounding
            Upstate for wallpaper installation and removal, interior and exterior painting,
            cabinets, trim and commercial work.</p>
         <p>Wallpaper is the part we are best known for. If you have been told by another
@@ -1584,7 +1584,8 @@ def page_city(c):
   </div>
 </section>
 """ % {"trust": trust_strip(), "city": e(c["name"]), "name": e(BIZ["name"]),
-       "county_note": "which puts %s comfortably inside our regular run." % e(c["name"]),
+       "county_note": ("so this is home ground." if c["name"] == BIZ["city"] else
+                       "which puts %s comfortably inside our regular run." % e(c["name"])),
        "blurb": e(c["blurb"]), "cards": cards, "near": near_links,
        "ba": ba_block("rose-before.jpg", "rose-after.jpg", "wallpaper feature panel")}
 
@@ -1850,7 +1851,7 @@ def page_about():
       <div class="wrap">
         <p class="crumbs"><a href="/">Home</a> › About</p>
         <h1>About %s</h1>
-        <p>A locally owned painting and wallpaper company based in Lyman, South Carolina —
+        <p>A locally owned painting and wallpaper company based in Duncan, South Carolina —
            between Greenville and Spartanburg.</p>
       </div>
     </section>""" % e(BIZ["name"])
@@ -1864,7 +1865,7 @@ def page_about():
     <div class="feature">
       <div class="prose">
         <h2>Who we are</h2>
-        <p>%(name)s is run by %(owner)s out of Lyman, South Carolina. Lyman sits almost exactly
+        <p>%(name)s is run by %(owner)s out of Duncan, South Carolina. Duncan sits almost exactly
            between Greenville and Spartanburg, which is the practical reason we can serve both
            markets properly instead of treating one of them as the long drive.</p>
         <p>The work is split between wallpaper and painting, and wallpaper is where we have
@@ -1907,7 +1908,7 @@ def page_about():
        "tc": PROOF["thumbtack_count"], "promises": promises}
 
     return layout(slug="about", title="About | %s" % BIZ["name"],
-                  desc="Locally owned painting and wallpaper company based in Lyman, SC, "
+                  desc="Locally owned painting and wallpaper company based in Duncan, SC, "
                        "serving Greenville, Spartanburg and the Upstate.",
                   path="/about/", body=body, hero=head)
 
