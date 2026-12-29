@@ -53,6 +53,29 @@
     set();
   });
 
+  /* Our work: one row of buttons filters the sliders and the photos together.
+     A section with nothing left in it hides, except the one holding the buttons. */
+  var filters = document.querySelector(".filters");
+  if (filters) {
+    filters.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button");
+      if (!btn) return;
+      var want = btn.getAttribute("data-filter");
+      filters.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      document.querySelectorAll("[data-work]").forEach(function (section) {
+        var left = 0;
+        section.querySelectorAll("[data-tags]").forEach(function (item) {
+          var show = !want || item.getAttribute("data-tags").split(" ").indexOf(want) > -1;
+          item.hidden = !show;
+          if (show) left++;
+        });
+        section.hidden = !left && !section.contains(filters);
+      });
+    });
+  }
+
   /* Estimate form. There is no backend to post to, so the details are handed
      to the messaging app instead — every phone has one, and a text reaches a
      contractor faster than email.

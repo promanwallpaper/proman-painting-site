@@ -78,9 +78,9 @@ SHOW_STREET = False
 # Verified social proof. These are the ONLY numbers the site is allowed to use.
 PROOF = {
     "google_rating": "5.0",
-    "google_count": 29,
+    "google_count": 58,
     "thumbtack_rating": "4.9",
-    "thumbtack_count": 86,
+    "thumbtack_count": 94,
 }
 PROOF["total_reviews"] = PROOF["google_count"] + PROOF["thumbtack_count"]
 
@@ -596,28 +596,20 @@ FAQS = [
 # ---------------------------------------------------------------------------
 
 GALLERY = [
-    ("dining-after.jpg", "Dining room — botanical wallpaper over board-and-batten"),
-    ("rose-after.jpg", "Bedroom — framed rose mural panel"),
-    ("office-after.jpg", "Keller Williams office — geometric feature wall"),
-    ("closet-watercolor.jpg", "Walk-in closet — watercolour and gold leaf, wall and ceiling"),
-    ("powder-room.jpg", "Powder room — full wrap in patterned paper"),
-    ("nursery-after.jpg", "Nursery — full-wall cloud mural"),
-    ("dino-mural.jpg", "Kids' room — dinosaur photo mural"),
-    ("bath-lemon.jpg", "Bathroom — botanical paper above painted wainscoting"),
-    ("accent-wall.jpg", "Bedroom — charcoal accent wall"),
-    ("bath-collage.jpg", "Bathrooms — papered ceiling and floral powder room"),
-    ("mural-cinque-terre.jpg", "Living room — six-panel Cinque Terre photo mural above wainscot"),
-    ("bedroom-papered-ceiling.jpg", "Bedroom — patterned paper taken across the ceiling"),
-    ("living-woodland.jpg", "Living room — woodland feature wall, cut in around the window"),
-    ("powder-coral-chinoiserie.jpg", "Powder room — coral chinoiserie wrapped around all four walls"),
-    ("bath-ceiling-watercolour.jpg", "Bathroom — watercolour mural papered across the ceiling"),
-    ("dining-trellis.jpg", "Dining room — trellis paper above existing green wainscot"),
-    ("bedroom-woodland.jpg", "Bedroom — dark woodland paper with foxes, hung around the window"),
-    ("powder-toile.jpg", "Powder room — toile de Jouy, pattern matched around every corner"),
-    ("bedroom-peony-mural.jpg", "Bedroom — oversized peony mural carried across two walls"),
-    ("powder-gold-green.jpg", "Powder room — gold geometric paper above deep green wainscot"),
-    ("breakfast-floral.jpg", "Breakfast room — small-scale floral hung around the windows"),
-    ("kids-geometric.jpg", "Kids' room — bold retro geometric feature wall"),
+    ("dining-after.jpg", "Dining room — botanical wallpaper over board-and-batten", "living"),
+    ("accent-wall.jpg", "Bedroom — charcoal accent wall", "bed accent"),
+    ("mural-cinque-terre.jpg", "Living room — six-panel Cinque Terre photo mural above wainscot", "living"),
+    ("bedroom-papered-ceiling.jpg", "Bedroom — patterned paper taken across the ceiling", "bed ceiling"),
+    ("living-woodland.jpg", "Living room — woodland feature wall, cut in around the window", "living"),
+    ("powder-coral-chinoiserie.jpg", "Powder room — coral chinoiserie wrapped around all four walls", "bath"),
+    ("bath-ceiling-watercolour.jpg", "Bathroom — watercolour mural papered across the ceiling", "bath ceiling"),
+    ("dining-trellis.jpg", "Dining room — trellis paper above existing green wainscot", "living"),
+    ("bedroom-woodland.jpg", "Bedroom — dark woodland paper with foxes, hung around the window", "bed"),
+    ("powder-toile.jpg", "Powder room — toile de Jouy, pattern matched around every corner", "bath"),
+    ("bedroom-peony-mural.jpg", "Bedroom — oversized peony mural carried across two walls", "bed"),
+    ("powder-gold-green.jpg", "Powder room — gold geometric paper above deep green wainscot", "bath"),
+    ("breakfast-floral.jpg", "Breakfast room — small-scale floral hung around the windows", "living"),
+    ("kids-geometric.jpg", "Kids' room — bold retro geometric feature wall", "kids"),
 ]
 
 # Clean before/after pairs, used for the sliders.
@@ -628,16 +620,21 @@ CLIPS = [
     ("stair-powder-reveal", "Under the stairs, before and after"),
 ]
 
+# (before, after, title, note, filter tags, shape)
+WORK_FILTERS = [("bed", "Bedrooms"), ("bath", "Bathrooms"), ("ceiling", "Ceilings"),
+                ("accent", "Accent walls"), ("kids", "Kids' rooms"),
+                ("living", "Living & dining"), ("biz", "Commercial")]
+
 PAIRS = [
     ("guest-bath-before.jpg", "guest-bath-after.jpg", "Guest bathroom, Upstate SC",
      "Flat painted walls papered in a dark botanical print, cut around the door "
-     "casing, the shelving and both sconces."),
+     "casing, the shelving and both sconces.", "bath", ""),
     ("coral-powder-before.jpg", "coral-powder-after.jpg", "Powder room, Upstate SC",
      "A bare room wrapped in coral chinoiserie, hung around the chandelier before "
-     "the antique vanity went back in."),
+     "the antique vanity went back in.", "bath", ""),
     ("stair-powder-before.jpg", "stair-powder-after.jpg", "Powder room under the stairs",
      "A narrow alcove with a sloping ceiling, papered top to bottom with the pattern "
-     "carried through every angle."),
+     "carried through every angle.", "bath", ""),
     # The charcoal bedroom is deliberately not here. Its "after" frame is a
     # mid-job shot — only the narrow return by the window is painted and the
     # main wall is still in filler. The finished wall exists only inside the
@@ -647,17 +644,50 @@ PAIRS = [
     # To restore the slider: reshoot the finished wall from the "before" position.
     ("bath-pebble-before.jpg", "bath-pebble-after.jpg", "Bathroom, Upstate SC",
      "Flat painted walls papered in a soft pebble print, cut in tight to the tile "
-     "surround and around every fixture."),
+     "surround and around every fixture.", "bath", ""),
     ("bath-ceiling-before.jpg", "bath-ceiling-after.jpg", "Bathroom ceiling, Upstate SC",
      "A bare white ceiling papered in a watercolour mural, cut around the downlight "
-     "and the extractor grille."),
+     "and the extractor grille.", "bath ceiling", ""),
     ("rose-before.jpg", "rose-after.jpg", "Bedroom feature panel",
-     "An empty molding surround turned into a framed rose mural, seams cut tight to the frame."),
+     "An empty molding surround turned into a framed rose mural, seams cut tight to the frame.", "bed", ""),
     ("office-before.jpg", "office-after.jpg", "Keller Williams office, Upstate SC",
      "Damaged drywall repaired and papered in a geometric print, cut in around the window and "
-     "TV mount."),
+     "TV mount.", "biz", ""),
     ("nursery-before.jpg", "nursery-after.jpg", "Nursery",
-     "A plain wall replaced with a full-height cloud mural."),
+     "A plain wall replaced with a full-height cloud mural.", "kids", ""),
+    # Added Dec 2026. The last field is "tall" for portrait photos.
+    ("red-floral-bedroom-before.jpg", "red-floral-bedroom-after.jpg", "Red floral bedroom",
+     "A plain gray wall papered in a bold red floral behind the bed.", "bed", ""),
+    ("bicycle-bedroom-before.jpg", "bicycle-bedroom-after.jpg", "Bicycle print bedroom",
+     "Vintage bicycles across the full headboard wall, cut in around the mini-split.", "bed", ""),
+    ("blue-stripe-bedroom-before.jpg", "blue-stripe-bedroom-after.jpg", "Blue stripe bedroom",
+     "Wide blue and cream stripes hung around the window.", "bed", ""),
+    ("blue-tree-bedroom-before.jpg", "blue-tree-bedroom-after.jpg", "Blue tree bedroom",
+     "A quiet blue tree pattern behind an upholstered headboard.", "bed", ""),
+    ("green-plaid-accent-wall-before.jpg", "green-plaid-accent-wall-after.jpg", "Green plaid accent wall",
+     "A plain white wall turned into green plaid, squared up around the window.", "accent", ""),
+    ("blue-leaf-accent-wall-before.jpg", "blue-leaf-accent-wall-after.jpg", "Blue leaf accent wall",
+     "Watercolor leaves hung across the full wall.", "accent", ""),
+    ("dino-mural-before.jpg", "dino-mural-after.jpg", "Dinosaur mural",
+     "A full-wall photo mural in a kids' room.", "kids", ""),
+    ("agate-ceiling-before.jpg", "agate-ceiling-after.jpg", "Agate bathroom ceiling",
+     "A patched ceiling papered and framed by painted trim.", "bath ceiling", ""),
+    ("moth-bathroom-before.jpg", "moth-bathroom-after.jpg", "Moth print bathroom",
+     "Patched gray walls wrapped in a dark moth print around the vanity.", "bath", "tall"),
+    ("geometric-bathroom-before.jpg", "geometric-bathroom-after.jpg", "Navy geometric bathroom",
+     "Walls above white wainscot papered in a navy geometric.", "bath", "tall"),
+    ("metallic-powder-room-before.jpg", "metallic-powder-room-after.jpg", "Metallic botanical",
+     "Patched brown walls covered in a soft metallic botanical.", "bath", "tall"),
+    ("bath-lemon-before.jpg", "bath-lemon-after.jpg", "Lemon print bathroom",
+     "Lemons and leaves above dark green wainscot.", "bath", "tall"),
+    ("closet-watercolor-before.jpg", "closet-watercolor-after.jpg", "Watercolor closet",
+     "Watercolor and gold leaf carried from the back wall over the ceiling.", "ceiling", "tall"),
+    ("floral-ceiling-before.jpg", "floral-ceiling-after.jpg", "Dark floral ceiling",
+     "Torn drywall repaired, then papered in a dark floral.", "ceiling", "tall"),
+    ("fern-under-stairs-before.jpg", "fern-under-stairs-after.jpg", "Fern print under the stairs",
+     "A narrow space under a sloped ceiling, papered on three walls.", "accent", "tall"),
+    ("wildflower-powder-before.jpg", "wildflower-powder-after.jpg", "Wildflower powder room",
+     "Bright wildflowers against green trim.", "bath", "tall"),
 ]
 
 # ---------------------------------------------------------------------------
@@ -694,7 +724,7 @@ def stat_tiles():
     tiles = [
         (PROOF["google_rating"] + "★", "Google rating (%d reviews)" % PROOF["google_count"]),
         (PROOF["thumbtack_rating"] + "★", "Thumbtack rating (%d reviews)" % PROOF["thumbtack_count"]),
-        (str(PROOF["total_reviews"]) + "+", "Five-star reviews in total"),
+        (str(PROOF["total_reviews"]), "Reviews in total"),
     ]
     if CLAIMS["years"]:
         tiles.append((str(CLAIMS["years"]) + "+", "Years in business"))
@@ -736,7 +766,7 @@ def nav_html(active):
       </ul>
     </nav>""" % (
         link("/", "home", "Home"), svc, areas,
-        link("/gallery/", "gallery", "Gallery"),
+        link("/gallery/", "gallery", "Our Work"),
         link("/reviews/", "reviews", "Reviews"),
         link("/about/", "about", "About"),
     )
@@ -949,8 +979,8 @@ def layout(*, slug, title, desc, body, path, extra_schema="", hero=None):
     }
 
 
-def ba_block(before, after, label=""):
-    return """<div class="ba">
+def ba_block(before, after, label="", shape=""):
+    return """<div class="ba%s">
       <img class="ba__before" src="/assets/img/%s" alt="Before — %s" loading="lazy" width="1200" height="900">
       <img class="ba__after" src="/assets/img/%s" alt="After — %s" loading="lazy" width="1200" height="900">
       <span class="ba__tag ba__tag--before">Before</span>
@@ -958,7 +988,7 @@ def ba_block(before, after, label=""):
       <span class="ba__handle" aria-hidden="true"></span>
       <input class="ba__range" type="range" min="0" max="100" value="50"
              aria-label="Drag to compare before and after">
-    </div>""" % (before, e(label), after, e(label))
+    </div>""" % (" ba--tall" if shape == "tall" else "", before, e(label), after, e(label))
 
 
 def clip_block(name, label):
@@ -1093,7 +1123,7 @@ def page_home():
           <h1>House painting and wallpaper across Greenville &amp; Spartanburg</h1>
           <p class="hero__sub">Interiors, exteriors, cabinets and trim — and the wallpaper work
              most painting companies in the Upstate quietly pass on. Both trades, one crew.
-             %d five-star reviews across Google and Thumbtack.</p>
+             %d reviews across Google and Thumbtack.</p>
           %s
           <div class="btn-row">
             <a class="btn btn--primary" href="/contact/">Get a free estimate</a>
@@ -1116,7 +1146,7 @@ def page_home():
     promises = "".join("<li>%s</li>" % e(p) for p in claim_list())
 
     pairs = ""
-    for before, after, title, note in PAIRS[1:4]:
+    for before, after, title, note, _tags, _shape in PAIRS[1:4]:
         pairs += """<div>
           %s
           <h3 style="margin-top:16px">%s</h3>
@@ -1154,7 +1184,7 @@ def page_home():
   <div class="wrap">
     <div class="feature">
       <div class="feature__media">
-        <img src="/assets/img/closet-watercolor.jpg" alt="Watercolour and gold-leaf wallpaper on a closet wall and ceiling" loading="lazy" width="1000" height="750">
+        %(paper)s
       </div>
       <div>
         <p class="eyebrow">Wallpaper</p>
@@ -1206,7 +1236,7 @@ def page_home():
       <div>
         <p class="eyebrow">Why ProMan</p>
         <h2>Locally owned, and the reviews are the proof</h2>
-        <p class="lead">%(total)d five-star reviews across Google and Thumbtack, with an
+        <p class="lead">%(total)d reviews across Google and Thumbtack, with a
            %(gr)s on Google and %(tr)s on Thumbtack — earned one room at a time, in the
            Upstate, by the person who shows up to do the work.</p>
         <ul class="checks checks--2">%(promises)s</ul>
@@ -1248,6 +1278,8 @@ def page_home():
         "promises": promises, "areas": areas_list(dark=True), "faq": faq_block(FAQS),
         "total": PROOF["total_reviews"], "gr": PROOF["google_rating"],
         "tr": PROOF["thumbtack_rating"],
+        "paper": ba_block("red-floral-bedroom-before.jpg", "red-floral-bedroom-after.jpg",
+                          "bedroom feature wall in red floral wallpaper"),
         "office": ba_block("office-before.jpg", "office-after.jpg", "commercial office"),
     }
 
@@ -1255,7 +1287,7 @@ def page_home():
         slug="home",
         title="Painters & Wallpaper Installers in Greenville, SC | %s" % BIZ["name"],
         desc="Wallpaper installation, removal and house painting across Greenville, Spartanburg "
-             "and the Upstate. %d five-star reviews. Locally owned. Free estimates."
+             "and the Upstate. %d reviews. Locally owned. Free estimates."
              % PROOF["total_reviews"],
         path="/", body=body, hero=hero, extra_schema=faq_schema(FAQS))
 
@@ -1404,48 +1436,54 @@ def page_city(c):
     return layout(
         slug=c["slug"],
         title="Painters in %s, SC | Wallpaper & Painting | %s" % (c["name"], BIZ["short"]),
-        desc="Wallpaper installation, removal and house painting in %s, SC. %d five-star "
+        desc="Wallpaper installation, removal and house painting in %s, SC. %d "
              "reviews, locally owned, free estimates." % (c["name"], PROOF["total_reviews"]),
         path="/%s/" % c["slug"], body=body, hero=head)
 
 
 def page_gallery():
     figs = "".join(
-        '<figure><img src="/assets/img/%s" alt="%s" loading="lazy" width="800" height="800">'
-        '<figcaption>%s</figcaption></figure>' % (f, e(cap), e(cap))
-        for f, cap in GALLERY)
+        '<figure data-tags="%s"><img src="/assets/img/%s" alt="%s" loading="lazy" width="800" height="800">'
+        '<figcaption>%s</figcaption></figure>' % (t, f, e(cap), e(cap))
+        for f, cap, t in GALLERY)
 
     clips = "".join(clip_block(n, cap) for n, cap in CLIPS)
 
     pairs = ""
-    for before, after, title, note in PAIRS:
-        pairs += """<div>
+    for before, after, title, note, tags, shape in PAIRS:
+        pairs += """<div class="work__item%s" data-tags="%s">
           %s
           <h3 style="margin-top:16px">%s</h3>
           <p style="color:var(--muted);font-size:.96rem">%s</p>
-        </div>""" % (ba_block(before, after, title), e(title), e(note))
+        </div>""" % (" work__item--tall" if shape else "", tags,
+                      ba_block(before, after, title, shape), e(title), e(note))
 
     head = """<section class="pagehead">
       <div class="wrap">
-        <p class="crumbs"><a href="/">Home</a> › Gallery</p>
+        <p class="crumbs"><a href="/">Home</a> › Our work</p>
         <h1>Our work</h1>
         <p>Real rooms in Greenville, Spartanburg and the surrounding Upstate — photographed
            on the job, not staged.</p>
       </div>
     </section>"""
 
+    buttons = '<button type="button" data-filter="" aria-pressed="true">All</button>' + "".join(
+        '<button type="button" data-filter="%s" aria-pressed="false">%s</button>' % (k, e(n))
+        for k, n in WORK_FILTERS)
+
     body = """
-<section class="section">
+<section class="section" data-work>
   <div class="wrap">
     <div class="center" style="margin-bottom:44px">
       <p class="eyebrow">Before &amp; after</p>
       <h2>Drag to compare</h2>
     </div>
-    <div class="grid grid--2">%s</div>
+    <div class="filters" role="group" aria-label="Filter the work by room">%s</div>
+    <div class="work">%s</div>
   </div>
 </section>
 
-<section class="section section--paper">
+<section class="section section--paper" data-work>
   <div class="wrap">
     <div class="center" style="margin-bottom:40px">
       <p class="eyebrow">Portfolio</p>
@@ -1466,10 +1504,10 @@ def page_gallery():
     <div class="clips">%s</div>
   </div>
 </section>
-""" % (pairs, figs, clips)
+""" % (buttons, pairs, figs, clips)
 
     return layout(slug="gallery",
-                  title="Gallery — Wallpaper & Painting Projects | %s" % BIZ["name"],
+                  title="Our Work — Wallpaper & Painting Projects | %s" % BIZ["name"],
                   desc="Before and after photos of wallpaper installation, murals and painting "
                        "projects across Greenville, Spartanburg and the Upstate.",
                   path="/gallery/", body=body, hero=head)
@@ -1513,7 +1551,7 @@ def page_reviews():
       <div class="wrap">
         <p class="crumbs"><a href="/">Home</a> › Reviews</p>
         <h1>Reviews</h1>
-        <p>%d five-star reviews across Google and Thumbtack — %s on Google, %s on Thumbtack.</p>
+        <p>%d reviews across Google and Thumbtack — %s on Google, %s on Thumbtack.</p>
       </div>
     </section>""" % (PROOF["total_reviews"], PROOF["google_rating"], PROOF["thumbtack_rating"])
 
@@ -1538,7 +1576,7 @@ def page_reviews():
 
     return layout(slug="reviews",
                   title="Reviews | %s" % BIZ["name"],
-                  desc="%d five-star reviews across Google and Thumbtack for wallpaper and "
+                  desc="%d reviews across Google and Thumbtack for wallpaper and "
                        "painting work in Greenville and Spartanburg, SC."
                        % PROOF["total_reviews"],
                   path="/reviews/", body=body, hero=head)
@@ -1580,12 +1618,12 @@ def page_about():
            things that get skipped.</p>
 
         <h2>The reviews</h2>
-        <p>%(total)d five-star reviews so far — %(gr)s on Google across %(gc)d reviews, and
+        <p>%(total)d reviews so far — %(gr)s on Google across %(gc)d reviews, and
            %(tr)s on Thumbtack across %(tc)d, where we hold their “Excellent” rating. Every one
            of them came from a room in the Upstate.</p>
       </div>
       <div class="feature__media">
-        <img src="/assets/img/powder-room.jpg" alt="Powder room fully wrapped in patterned wallpaper" loading="lazy" width="1000" height="750">
+        <img src="/assets/img/stair-powder-after.jpg" alt="Powder room fully wrapped in patterned wallpaper" loading="lazy" width="1000" height="750">
       </div>
     </div>
   </div>
