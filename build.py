@@ -145,7 +145,7 @@ SERVICES = [
                  "different trade, and a bad job shows from across the room.",
         "body": [
             ("What we hang",
-             "Designer and boutique papers, hand-painted murals, grasscloth and natural "
+             "Every kind of wallpaper. Designer and boutique papers, hand-painted murals, grasscloth and natural "
              "fibres, textured and embossed paper, metallic and foil, traditional pre-pasted "
              "rolls, and peel-and-stick. Ceilings, accent walls, powder rooms, stair walls, "
              "closets and niches — including the awkward ones."),
@@ -393,42 +393,6 @@ SERVICES = [
             "Landscaping and hardscape covered",
         ],
     },
-    {
-        "slug": "deck-and-fence-painting",
-        "card": "Decks, fences and railings cleaned, dried through and sealed against the sun and the damp.",
-        "nav": "Deck & Fence",
-        "h1": "Deck & Fence Painting and Staining in Greenville & Spartanburg, SC",
-        "title": "Deck Staining & Fence Painting Greenville SC | ProMan",
-        "desc": "Deck and fence staining, sealing and painting across Greenville, Spartanburg "
-                "and the Upstate. Free estimates.",
-        "img": None,
-        "alt": "",
-        "intro": "Decks, fences, pergolas and railings — cleaned, prepped and sealed against "
-                 "the sun and the humidity that take them apart.",
-        "body": [
-            ("Stain or paint",
-             "Stain soaks in, shows the grain and wears thin gradually — easy to refresh, needs "
-             "doing more often. Paint sits on top, covers tired wood and lasts longer, but when "
-             "it does fail it peels and the next prep is a bigger job. On a deck underfoot, "
-             "stain is usually the better answer."),
-            ("Clean and dry before anything",
-             "Wood cleaned of mildew, algae and grey weathered fibre, then given time to dry "
-             "through. Sealing damp wood traps the moisture inside and the finish lifts within "
-             "a season."),
-            ("The details that fail first",
-             "End grain, the tops of rails, and the gap where boards meet the joist — these go "
-             "first because they hold water longest. They get the extra attention rather than "
-             "the same single pass as the open boards."),
-        ],
-        "bullets": [
-            "Decks, fences, pergolas, railings and gates",
-            "Cleaned of mildew, algae and weathered fibre",
-            "Dried through before any finish goes on",
-            "Stain, semi-transparent or solid — your call",
-            "End grain and rail tops given extra coverage",
-            "Plants and siding protected during the work",
-        ],
-    },
 ]
 
 SERVICE_BY_SLUG = {s["slug"]: s for s in SERVICES}
@@ -437,7 +401,7 @@ SERVICE_BY_SLUG = {s["slug"]: s for s in SERVICES}
 NAV_SERVICES = [
     "wallpaper-installation", "wallpaper-removal", "interior-painting",
     "trim-and-molding", "commercial-painting", "cabinet-painting",
-    "exterior-painting", "deck-and-fence-painting",
+    "exterior-painting",
 ]
 
 # ---------------------------------------------------------------------------
@@ -615,7 +579,7 @@ FAQS = [
      "rental turnarounds on a schedule. If you need work done between tenants or before a "
      "listing photo shoot, say so up front and we will plan around the date."),
     ("What languages do you speak?",
-     "English, Russian and Ukrainian."),  # TODO: confirm with Roman
+     "English, Russian and Ukrainian."),
 ]
 
 # ---------------------------------------------------------------------------

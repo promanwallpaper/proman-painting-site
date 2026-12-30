@@ -171,7 +171,6 @@ certificate has been issued (can take up to 24h).
 Documented in full in `../ASSET-INVENTORY.md`. The short version:
 
 - **No exterior photos exist at all.** `/exterior-painting/`, `/cabinet-painting/` and
-  `/deck-and-fence-painting/` render a graphite panel instead of a photo, because showing a
   wallpaper picture on a cabinet-painting card would be misleading. Shoot these three and the
   cards fill themselves in — just add `"img"` to that service in `build.py`.
 - **`1000015546.PNG` is not used and must not be.** The exterior before/after in the source
