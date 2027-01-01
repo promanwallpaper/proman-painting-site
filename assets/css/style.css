@@ -12,7 +12,7 @@
   --ink: #2b2b2b;
   --ink-deep: #1c1c1c;
   --orange: #e8792b;
-  --orange-dark: #cf6613;
+  --orange-dark: #b4550c;   /* small text and links on light: 4.5:1 or better */
   --green: #1e9e6a;
   --paper: #f6f5f3;
   --white: #fff;
@@ -76,7 +76,7 @@ p { margin: 0 0 1.1em; }
 .section--ink h2, .section--ink h3 { color: var(--white); }
 
 .eyebrow {
-  color: var(--orange);
+  color: var(--orange-dark);
   font-weight: 800;
   font-size: .82rem;
   letter-spacing: .14em;
@@ -85,6 +85,7 @@ p { margin: 0 0 1.1em; }
 }
 
 .lead { font-size: 1.12rem; color: var(--muted); }
+.section--ink .eyebrow, .hero .eyebrow, .pagehead .eyebrow { color: var(--orange); }
 .section--ink .lead { color: rgba(255, 255, 255, .78); }
 
 .center { text-align: center; }
@@ -331,7 +332,9 @@ p { margin: 0 0 1.1em; }
   box-shadow: var(--shadow-lg);
   aspect-ratio: 4 / 3;
   user-select: none;
+  -webkit-user-select: none;
   touch-action: pan-y;
+  cursor: ew-resize;
   background: #111;
 }
 .ba img {
@@ -392,8 +395,9 @@ p { margin: 0 0 1.1em; }
   width: 100%;
   height: 100%;
   opacity: 0;
-  cursor: ew-resize;
   margin: 0;
+  /* main.js takes the drag on .ba itself; the range stays for the keyboard */
+  pointer-events: none;
 }
 
 /* ---------- trust strip ---------- */
@@ -471,6 +475,10 @@ p { margin: 0 0 1.1em; }
 .feature__media img,
 .feature__media .ba { border-radius: var(--radius); box-shadow: var(--shadow); }
 .feature__media img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+
+.feature--stack { align-items: start; }
+.feature--stack .prose > h2:first-child { margin-top: 0; }
+.feature--stack .feature__media { display: grid; gap: 22px; }
 
 /* checklist */
 
@@ -616,7 +624,7 @@ p { margin: 0 0 1.1em; }
   text-align: center;
 }
 .cta-band h2 { color: #fff; }
-.cta-band p { color: rgba(255, 255, 255, .92); font-size: 1.1rem; max-width: 620px; margin-inline: auto; }
+.cta-band p { color: #fff; font-size: 1.1rem; max-width: 620px; margin-inline: auto; }
 .cta-band .btn-row { justify-content: center; margin-top: 26px; }
 
 /* ---------- form ---------- */
@@ -789,10 +797,23 @@ p { margin: 0 0 1.1em; }
 [data-scene="on"] #bg-canvas { opacity: 1; }
 
 /* lift real content above the canvas */
-[data-scene="on"] body > *:not(#bg-canvas) { position: relative; z-index: 1; }
+[data-scene="on"] body > *:not(#bg-canvas):not(.header) { position: relative; z-index: 1; }
 
 [data-scene="on"] .hero { background: transparent; }
 [data-scene="on"] .hero::after { opacity: .35; }
+/* Sections with no background of their own sit straight on the dark scene, so
+   everything in them goes light. Cards and reviews keep white paper, dark ink. */
+[data-scene="on"] .section:not(.section--paper):not(.section--ink) {
+  background: rgba(28, 28, 28, .74);
+  color: #fff;
+  --muted: rgba(255, 255, 255, .8);
+  --line: rgba(255, 255, 255, .24);
+}
+[data-scene="on"] .section:not(.section--paper):not(.section--ink) .eyebrow { color: var(--orange); }
+[data-scene="on"] .section:not(.section--paper):not(.section--ink) .note a:hover h3 { color: var(--orange); }
+[data-scene="on"] .section:not(.section--paper):not(.section--ink) .btn--outline { color: #fff; border-color: rgba(255, 255, 255, .7); }
+[data-scene="on"] .section:not(.section--paper):not(.section--ink) .btn--outline:hover { background: #fff; color: var(--ink); }
+[data-scene="on"] .section .card, [data-scene="on"] .section .review { color: var(--ink); --muted: #6d6a66; --line: #e4e0db; }
 [data-scene="on"] .footer { background: rgba(28, 28, 28, .82); backdrop-filter: blur(6px); }
 
 /* tilt and magnetic transforms need a transition-free baseline, otherwise the

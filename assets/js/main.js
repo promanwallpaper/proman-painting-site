@@ -42,13 +42,34 @@
     });
   });
 
-  /* before / after sliders — a range input drives the clip-path */
+  /* before / after sliders. The drag is read from the whole picture: touch it
+     anywhere and the line goes there. A bare range input only moves on iPhones
+     when the finger lands exactly on its (invisible) thumb, which reads as a
+     frozen slider. The range is still there for the keyboard. */
   document.querySelectorAll(".ba").forEach(function (ba) {
     var range = ba.querySelector(".ba__range");
     if (!range) return;
     var set = function () {
       ba.style.setProperty("--pos", range.value + "%");
     };
+    var to = function (ev) {
+      var r = ba.getBoundingClientRect();
+      var p = (ev.clientX - r.left) / r.width * 100;
+      range.value = p;
+      ba.style.setProperty("--pos", Math.max(0, Math.min(100, p)).toFixed(2) + "%");
+    };
+    var held = false;
+    ba.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      held = true;
+      try { ba.setPointerCapture(ev.pointerId); } catch (err) {}
+      to(ev);
+    });
+    ba.addEventListener("pointermove", function (ev) { if (held) to(ev); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) {
+      ba.addEventListener(n, function () { held = false; });
+    });
+    ba.addEventListener("dragstart", function (ev) { ev.preventDefault(); });
     range.addEventListener("input", set);
     set();
   });

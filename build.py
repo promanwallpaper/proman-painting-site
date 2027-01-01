@@ -944,6 +944,7 @@ def layout(*, slug, title, desc, body, path, extra_schema="", hero=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 %(robots)s<link rel="canonical" href="%(canonical)s">
@@ -957,7 +958,7 @@ def layout(*, slug, title, desc, body, path, extra_schema="", hero=None):
 <meta name="theme-color" content="#2b2b2b">
 <link rel="icon" href="/assets/img/logo.png">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=20261231">
 %(scene_head)s<script type="application/ld+json">%(schema)s</script>
 </head>
 <body>
@@ -1044,7 +1045,7 @@ def layout(*, slug, title, desc, body, path, extra_schema="", hero=None):
   <a class="m-quote" href="/contact/">Free estimate</a>
 </div>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=20261231" defer></script>
 <script src="/assets/js/motion.js" defer></script>
 %(scene_body)s</body>
 </html>
@@ -1826,7 +1827,7 @@ def page_about():
 %(trust)s
 <section class="section">
   <div class="wrap">
-    <div class="feature">
+    <div class="feature feature--stack">
       <div class="prose">
         <h2>Who we are</h2>
         <p>%(name)s is run by %(owner)s out of Duncan, South Carolina. Duncan sits almost exactly
@@ -1851,7 +1852,8 @@ def page_about():
            of them came from a room in the Upstate.</p>
       </div>
       <div class="feature__media">
-        <img src="/assets/img/stair-powder-after.jpg" alt="Powder room fully wrapped in patterned wallpaper" loading="lazy" width="1000" height="750">
+        <img src="/assets/img/dining-trellis.jpg" alt="Dining room with a chandelier, wallpaper hung around the windows and green trim" width="1200" height="900">
+        <img src="/assets/img/breakfast-floral.jpg" alt="Room with a chandelier and floral wallpaper around a large window" loading="lazy" width="1200" height="900">
       </div>
     </div>
   </div>
