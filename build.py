@@ -177,8 +177,8 @@ SERVICES = [
         "title": "Wallpaper Removal Greenville SC | ProMan Painting & Wallpaper",
         "desc": "Old wallpaper removed without wrecking the drywall, walls repaired and left "
                 "ready to paint or re-paper. Serving Greenville, Spartanburg and the Upstate.",
-        "img": "bath-lemon.jpg",
-        "alt": "Bathroom with botanical wallpaper on the upper wall above painted wainscoting",
+        "img": "metallic-powder-room-before.jpg",
+        "alt": "Powder room walls patched and skimmed before new wallpaper goes up",
         "intro": "Removal is the job people try themselves first and call us about second. "
                  "The paper comes off in postage stamps, the drywall face tears, and now there "
                  "is a skim-coat job on top of the original project.",
@@ -328,8 +328,8 @@ SERVICES = [
         "title": "Cabinet Painting Greenville SC | ProMan Painting & Wallpaper",
         "desc": "Kitchen and bathroom cabinet painting across Greenville, Spartanburg and the "
                 "Upstate — degreased, sanded, primed and finished properly. Free estimates.",
-        "img": None,
-        "alt": "",
+        "img": "built-in-cabinets.jpg",
+        "alt": "White built-in cabinets with wood shelves on both sides of a fireplace",
         "intro": "Painting the cabinets is the cheapest change that makes a kitchen look like a "
                  "different kitchen. Done badly it is also the fastest thing to start peeling.",
         "body": [
@@ -1226,7 +1226,7 @@ def page_home():
                               "guest bathroom wallpaper"))
 
     # Alternating so neither trade reads as the afterthought.
-    lead_services = ["interior-painting", "wallpaper-installation", "exterior-painting",
+    lead_services = ["interior-painting", "wallpaper-installation", "trim-and-molding",
                      "wallpaper-removal", "cabinet-painting", "commercial-painting"]
     cards = "".join(service_card(SERVICE_BY_SLUG[slug]) for slug in lead_services)
 
@@ -1484,8 +1484,10 @@ def page_service(s):
 
 
 def page_city(c):
+    # Exterior painting has no finished-job photo yet, so it stays off the cards
+    # here and on the home page. Its own page and menu link remain.
     top = ["wallpaper-installation", "interior-painting", "wallpaper-removal",
-           "cabinet-painting", "exterior-painting", "commercial-painting"]
+           "cabinet-painting", "trim-and-molding", "commercial-painting"]
     cards = "".join(service_card(SERVICE_BY_SLUG[slug], city=c["name"]) for slug in top)
 
     near = [x for x in CITIES if x["slug"] != c["slug"]][:8]
